@@ -16,7 +16,20 @@ export function initUI() {
     statusEl = document.getElementById('status-info');
     debugEl = document.getElementById('debug-info');
     onboardingEl = document.getElementById('onboarding');
+        const welcomeScreen = document.getElementById('welcome-screen');
+    const startButton = document.getElementById('start-button');
+    const bgMusic = document.getElementById('bg-music');
 
+    startButton.addEventListener('click', async () => {
+        welcomeScreen.classList.add('hidden');
+        toggleOnboarding(false);
+
+        try {
+            await bgMusic.play();
+        } catch (error) {
+            console.warn('[tree] 音乐播放失败', error);
+        }
+    });
     document.getElementById('file-input').addEventListener('change', handleImageUpload);
     document.getElementById('folder-input').addEventListener('change', handleImageUpload);
     document.getElementById('save-btn').addEventListener('click', onSave);
