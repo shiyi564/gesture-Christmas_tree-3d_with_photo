@@ -30,6 +30,21 @@ export function initUI() {
             console.warn('[tree] 音乐播放失败', error);
         }
     });
+        const musicButton = document.getElementById('music-btn');
+
+    musicButton.addEventListener('click', async () => {
+        if (bgMusic.paused) {
+            try {
+                await bgMusic.play();
+                musicButton.textContent = '暂停音乐';
+            } catch (error) {
+                console.warn('[tree] 音乐播放失败', error);
+            }
+        } else {
+            bgMusic.pause();
+            musicButton.textContent = '继续播放';
+        }
+    });
     document.getElementById('file-input').addEventListener('change', handleImageUpload);
     document.getElementById('folder-input').addEventListener('change', handleImageUpload);
     document.getElementById('save-btn').addEventListener('click', onSave);
